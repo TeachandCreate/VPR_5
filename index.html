@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ВПР Русский язык — Ударения 🌸</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;overflow-x:hidden;background:linear-gradient(180deg,#e8f5e9 0%,#fff8e1 30%,#fce4ec 60%,#e1f5fe 100%);position:relative}
+.spring-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none}
+.spring-bg img{width:100%;height:100%;object-fit:cover;opacity:0.12;animation:bgFloat 20s ease-in-out infinite}
+@keyframes bgFloat{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.05) translateY(-10px)}}
+.petals-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-30px;width:12px;height:12px;background:radial-gradient(ellipse at center,#ffb6c1,#ff69b4);border-radius:50% 0 50% 50%;opacity:0.7;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-10vh) rotate(0deg) translateX(0);opacity:0}10%{opacity:0.7}90%{opacity:0.5}100%{transform:translateY(105vh) rotate(720deg) translateX(80px);opacity:0}}
+.firefly{position:fixed;width:6px;height:6px;background:#ffe082;border-radius:50%;box-shadow:0 0 10px 3px rgba(255,224,130,0.6);animation:fireflyMove 8s ease-in-out infinite;z-index:1;pointer-events:none}
+@keyframes fireflyMove{0%,100%{transform:translate(0,0);opacity:0}25%{opacity:1}50%{transform:translate(100px,-50px);opacity:0.8}75%{opacity:1}}
+.main-container{position:relative;z-index:10;max-width:950px;margin:0 auto;padding:15px;min-height:100vh;display:flex;flex-direction:column}
+.header{text-align:center;padding:15px 0;animation:fadeInDown 0.8s ease}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+.header h1{font-size:2em;color:#4a154b;text-shadow:0 2px 4px rgba(0,0,0,0.1);margin-bottom:5px}
+.header .subtitle{font-size:1em;color:#6d4c41;font-weight:300}
+.score-bar{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);border-radius:16px;padding:10px 18px;margin:10px 0;box-shadow:0 4px 15px rgba(0,0,0,0.08);border:1px solid rgba(255,183,197,0.3)}
+.score-item{display:flex;align-items:center;gap:6px;font-weight:600;font-size:0.95em}
+.score-item .icon{font-size:1.2em}
+.score-correct{color:#2e7d32}.score-wrong{color:#c62828}.score-total{color:#5c6bc0}
+.progress-container{background:rgba(255,255,255,0.7);border-radius:12px;height:8px;margin:8px 0 15px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,0.1)}
+.progress-fill{height:100%;background:linear-gradient(90deg,#66bb6a,#42a5f5,#ab47bc);border-radius:12px;transition:width 0.5s ease;width:0%}
+.group-tabs{display:flex;gap:5px;overflow-x:auto;padding:5px 0 12px;scrollbar-width:none}
+.group-tabs::-webkit-scrollbar{display:none}
+.group-tab{flex-shrink:0;padding:6px 14px;border-radius:20px;border:2px solid rgba(156,39,176,0.2);background:rgba(255,255,255,0.7);cursor:pointer;font-size:0.8em;font-weight:500;color:#5c6bc0;transition:all 0.3s ease;white-space:nowrap}
+.group-tab:hover{background:rgba(186,104,200,0.15);transform:translateY(-2px)}
+.group-tab.active{background:linear-gradient(135deg,#ce93d8,#f48fb1);color:white;border-color:transparent;box-shadow:0 4px 12px rgba(206,147,216,0.4)}
+.group-tab.completed{background:rgba(102,187,106,0.2);border-color:#66bb6a;color:#2e7d32}
+.quiz-card{background:rgba(255,255,255,0.92);backdrop-filter:blur(15px);border-radius:24px;padding:25px 25px 30px;margin:8px 0;box-shadow:0 8px 32px rgba(0,0,0,0.08);border:1px solid rgba(255,183,197,0.2);animation:fadeInUp 0.5s ease;text-align:center;position:relative;overflow:hidden}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.quiz-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#ff8a65,#ffab91,#ff8a65)}
+.word-category{display:inline-block;padding:3px 14px;background:linear-gradient(135deg,#e1bee7,#f8bbd0);border-radius:12px;font-size:0.8em;color:#6a1b9a;font-weight:600;margin-bottom:12px}
+.word-number{font-size:0.85em;color:#9e9e9e;margin-bottom:10px}
+.word-display{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:30px 0 25px;min-height:90px;align-items:center;padding:0 10px}
+.letter{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:68px;font-size:2.4em;font-weight:800;border-radius:14px;cursor:default;transition:all 0.25s ease;position:relative;color:#37474f;letter-spacing:1px}
+.letter.vowel{cursor:pointer;background:rgba(255,183,197,0.18);border:2px solid rgba(255,183,197,0.45)}
+.letter.vowel:hover{background:rgba(255,183,197,0.4);transform:scale(1.12);box-shadow:0 6px 18px rgba(255,105,180,0.35)}
+.letter.vowel.selected{background:rgba(186,104,200,0.35);border-color:#ab47bc;transform:scale(1.08)}
+.letter.vowel.correct{background:rgba(102,187,106,0.35);border-color:#66bb6a;color:#1b5e20;animation:correctPulse 0.5s ease}
+.letter.vowel.wrong{background:rgba(239,83,80,0.22);border-color:#ef5350;color:#b71c1c;animation:wrongShake 0.5s ease}
+.letter.vowel.show-correct{background:rgba(102,187,106,0.3);border-color:#66bb6a;color:#1b5e20;box-shadow:0 0 20px rgba(102,187,106,0.4)}
+@keyframes correctPulse{0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1.08)}}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.feedback{margin:18px 0;padding:14px 16px;border-radius:16px;font-size:1.05em;font-weight:600;animation:fadeInUp 0.3s ease;display:none}
+.feedback.show{display:block}
+.feedback.correct{background:rgba(102,187,106,0.15);color:#2e7d32;border:1px solid rgba(102,187,106,0.3)}
+.feedback.wrong{background:rgba(239,83,80,0.1);color:#c62828;border:1px solid rgba(239,83,80,0.2)}
+.feedback .emoji{font-size:1.3em;margin-right:6px}
+.nav-buttons{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.nav-btn{padding:10px 24px;border:none;border-radius:14px;font-size:0.95em;font-weight:600;cursor:pointer;transition:all 0.3s ease;font-family:inherit}
+.nav-btn:hover{transform:translateY(-2px)}.nav-btn:active{transform:translateY(0)}.nav-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+.btn-next{background:linear-gradient(135deg,#66bb6a,#43a047);color:white;box-shadow:0 4px 12px rgba(102,187,106,0.4)}
+.btn-prev{background:rgba(255,255,255,0.8);color:#5c6bc0;border:2px solid rgba(92,107,192,0.3)}
+.btn-speak{background:linear-gradient(135deg,#42a5f5,#1e88e5);color:white;box-shadow:0 4px 12px rgba(66,165,245,0.4);padding:10px 20px;font-size:1.15em}
+.btn-restart{background:linear-gradient(135deg,#ff8a65,#f4511e);color:white;box-shadow:0 4px 12px rgba(255,138,101,0.4)}
+.btn-home{background:linear-gradient(135deg,#ce93d8,#ab47bc);color:white;box-shadow:0 4px 12px rgba(206,147,216,0.4)}
+.results-screen{text-align:center;animation:fadeInUp 0.6s ease}
+.results-screen h2{font-size:1.8em;color:#4a154b;margin-bottom:10px}
+.results-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.stat-card{background:rgba(255,255,255,0.85);border-radius:16px;padding:16px;box-shadow:0 4px 15px rgba(0,0,0,0.06)}
+.stat-card .stat-value{font-size:2.2em;font-weight:800;margin-bottom:3px}
+.stat-card .stat-label{font-size:0.8em;color:#757575}
+.stat-card.correct-stat .stat-value{color:#2e7d32}.stat-card.wrong-stat .stat-value{color:#c62828}.stat-card.percent-stat .stat-value{color:#5c6bc0}
+.start-screen{text-align:center;padding:30px 15px;animation:fadeInUp 0.6s ease}
+.start-screen h2{font-size:1.6em;color:#4a154b;margin-bottom:12px}
+.start-screen p{color:#6d4c41;font-size:1em;line-height:1.6;max-width:500px;margin:0 auto 20px}
+.start-btn{padding:14px 40px;background:linear-gradient(135deg,#ce93d8,#f48fb1);color:white;border:none;border-radius:20px;font-size:1.1em;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(206,147,216,0.5);transition:all 0.3s ease;font-family:inherit}
+.start-btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(206,147,216,0.6)}
+.deco-flower{position:fixed;font-size:1.8em;opacity:0.25;pointer-events:none;z-index:2;animation:flowerSway 4s ease-in-out infinite}
+@keyframes flowerSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media(max-width:600px){
+.header h1{font-size:1.4em}.letter{min-width:40px;height:56px;font-size:1.9em}.quiz-card{padding:18px 14px 22px}.results-stats{grid-template-columns:1fr}.score-bar{flex-wrap:wrap;gap:8px}.nav-btn{padding:8px 16px;font-size:0.85em}.word-display{gap:2px}
+}
+.streak-bar{display:flex;justify-content:center;gap:3px;margin:8px 0;min-height:20px}
+.streak-dot{width:10px;height:10px;border-radius:50%;transition:all 0.3s ease}
+.streak-dot.correct{background:#66bb6a;box-shadow:0 0 6px rgba(102,187,106,0.5)}
+.streak-dot.wrong{background:#ef5350;box-shadow:0 0 6px rgba(239,83,80,0.5)}
+.streak-dot.pending{background:rgba(0,0,0,0.1)}
+.hint-btn{background:rgba(255,193,7,0.15);border:2px solid rgba(255,193,7,0.4);color:#f57f17;padding:7px 14px;border-radius:10px;cursor:pointer;font-size:0.85em;font-weight:600;transition:all 0.3s ease;font-family:inherit}
+.hint-btn:hover{background:rgba(255,193,7,0.25);transform:translateY(-1px)}
+.confetti-piece{position:fixed;width:10px;height:10px;z-index:100;pointer-events:none;animation:confettiFall 3s ease-out forwards}
+@keyframes confettiFall{0%{transform:translateY(-100vh) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="spring-bg">
+<img src="https://image.qwenlm.ai/public_source/ec53837f-d1d0-49bc-b0ed-86acf2514bb8/1a456dd3e-7de4-4380-b8b8-1e3a5818e4a2.png" alt="spring meadow">
+</div>
+
+<div class="petals-container" id="petalsContainer"></div>
+<div class="firefly" style="top:20%;left:10%;animation-delay:0s"></div>
+<div class="firefly" style="top:60%;left:80%;animation-delay:2s"></div>
+<div class="firefly" style="top:40%;left:30%;animation-delay:4s"></div>
+<div class="firefly" style="top:70%;left:60%;animation-delay:6s"></div>
+<div class="firefly" style="top:30%;left:50%;animation-delay:1s"></div>
+<div class="deco-flower" style="bottom:5%;left:3%">🌸</div>
+<div class="deco-flower" style="bottom:8%;right:5%;animation-delay:1s">🌺</div>
+<div class="deco-flower" style="top:15%;right:3%;animation-delay:2s">🌷</div>
+<div class="deco-flower" style="top:10%;left:5%;animation-delay:0.5s">🌼</div>
+
+<div class="main-container" id="app">
+<div id="startScreen" class="start-screen">
+<h1>🌸 ВПР Русский язык</h1>
+<h2 style="color:#7b1fa2;margin-top:3px">Тренажёр ударений</h2>
+<p>Нажимай на гласную букву, на которую падает ударение.<br>Проверь свои знания перед ВПР!</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px">
+<span style="background:rgba(255,255,255,0.8);padding:7px 12px;border-radius:10px;font-size:0.85em">📝 <strong id="totalWordsCount">0</strong> слов</span>
+<span style="background:rgba(255,255,255,0.8);padding:7px 12px;border-radius:10px;font-size:0.85em">📚 <strong id="totalGroupsCount">0</strong> групп</span>
+</div>
+<button class="start-btn" onclick="startQuiz()">🌿 Начать тренировку</button>
+<div style="margin-top:12px">
+<button class="start-btn" style="background:linear-gradient(135deg,#42a5f5,#1e88e5);font-size:0.85em;padding:10px 22px" onclick="startQuiz(true)">🔀 Случайный порядок</button>
+</div>
+</div>
+
+<div id="quizScreen" style="display:none">
+<div class="header">
+<h1>🌸 ВПР Русский язык</h1>
+<div class="subtitle">Нажми на гласную с ударением</div>
+</div>
+<div class="score-bar">
+<div class="score-item score-correct"><span class="icon">✅</span><span id="correctCount">0</span></div>
+<div class="score-item score-wrong"><span class="icon">❌</span><span id="wrongCount">0</span></div>
+<div class="score-item score-total"><span class="icon">📊</span><span id="totalCount">0</span>/<span id="totalInGroup">0</span></div>
+</div>
+<div class="progress-container"><div class="progress-fill" id="progressFill"></div></div>
+<div class="streak-bar" id="streakBar"></div>
+<div class="group-tabs" id="groupTabs"></div>
+<div class="quiz-card" id="quizCard">
+<div class="word-category" id="wordCategory"></div>
+<div class="word-number" id="wordNumber"></div>
+<div class="word-display" id="wordDisplay"></div>
+<div class="feedback" id="feedback"></div>
+<div class="nav-buttons">
+<button class="nav-btn btn-speak" onclick="speakCurrentWord()" title="Прослушать">🔊</button>
+<button class="hint-btn" onclick="showHint()">💡 Подсказка</button>
+<button class="nav-btn btn-prev" id="prevBtn" onclick="prevWord()">← Назад</button>
+<button class="nav-btn btn-next" id="nextBtn" onclick="nextWord()">Далее →</button>
+</div>
+</div>
+</div>
+<div id="resultsScreen" style="display:none"></div>
+</div>
+
+<script>
+const vowelSet=new Set(['а','е','ё','и','о','у','ы','э','ю','я','А','Е','Ё','И','О','У','Ы','Э','Ю','Я']);
+
+let currentGroup=0,currentWord=0,correctCount=0,wrongCount=0,answered=false,groupResults=[],randomOrder=false,shuffledOrder=[];
+
+function getVowels(word){const vowels=[];for(let i=0;i<word.length;i++){if(vowelSet.has(word[i])){vowels.push({char:word[i],index:i})}}return vowels}
+
+function init(){
+const totalW=quizData.reduce((s,g)=>s+g.words.length,0);
+document.getElementById('totalWordsCount').textContent=totalW;
+document.getElementById('totalGroupsCount').textContent=quizData.length;
+createPetals();
+groupResults=quizData.map(g=>new Array(g.words.length).fill(null));
+}
+
+function createPetals(){
+const container=document.getElementById('petalsContainer');
+for(let i=0;i<25;i++){
+const petal=document.createElement('div');
+petal.className='petal';
+petal.style.left=Math.random()*100+'%';
+petal.style.animationDuration=(8+Math.random()*12)+'s';
+petal.style.animationDelay=Math.random()*15+'s';
+petal.style.width=(8+Math.random()*8)+'px';
+petal.style.height=(8+Math.random()*8)+'px';
+const colors=['#ffb6c1','#ff69b4','#ffc0cb','#ff85a2','#f8bbd0'];
+petal.style.background=`radial-gradient(ellipse at center,${colors[Math.floor(Math.random()*colors.length)]},${colors[Math.floor(Math.random()*colors.length)]})`;
+container.appendChild(petal);
+}
+}
+
+const quizData=[
+{name:"Существительные",words:[
+{word:"алфавит",vowelIdx:2},{word:"банты",vowelIdx:0},{word:"водопровод",vowelIdx:3},{word:"ворота",vowelIdx:1},{word:"газопровод",vowelIdx:3},{word:"дефис",vowelIdx:1},{word:"диалог",vowelIdx:2},{word:"договор",vowelIdx:2},{word:"документ",vowelIdx:2},{word:"досуг",vowelIdx:1},{word:"жаворонки",vowelIdx:0},{word:"инженеров",vowelIdx:1},{word:"инструмент",vowelIdx:2},{word:"каталог",vowelIdx:2},{word:"каучук",vowelIdx:1},{word:"квартал",vowelIdx:1},{word:"километр",vowelIdx:2},{word:"магазин",vowelIdx:2},{word:"партер",vowelIdx:1},{word:"портфель",vowelIdx:1},{word:"сантиметр",vowelIdx:1},{word:"свёкла",vowelIdx:0},{word:"средство",vowelIdx:0},{word:"статуя",vowelIdx:1},{word:"столяр",vowelIdx:2},{word:"торты",vowelIdx:0},{word:"фарфор",vowelIdx:1},{word:"хозяева",vowelIdx:1},{word:"цемент",vowelIdx:1},{word:"шарфы",vowelIdx:0},{word:"шофёр",vowelIdx:0},{word:"щавель",vowelIdx:1}
+]},
+{name:"Прилагательные",words:[
+{word:"алфавитный",vowelIdx:2},{word:"красивее",vowelIdx:1},{word:"кухонный",vowelIdx:0},{word:"сливовый",vowelIdx:0},{word:"современный",vowelIdx:2},{word:"щавелевый",vowelIdx:1}
+]},
+{name:"Глаголы",words:[
+{word:"балует",vowelIdx:1},{word:"балуешься",vowelIdx:1},{word:"дала",vowelIdx:1},{word:"ждала",vowelIdx:1},{word:"звонить",vowelIdx:1},{word:"звонит",vowelIdx:1},{word:"звонишь",vowelIdx:1},{word:"перезвонит",vowelIdx:2},{word:"позвонит",vowelIdx:2},{word:"позвонят",vowelIdx:2},{word:"начали",vowelIdx:0},{word:"начала",vowelIdx:1},{word:"начался",vowelIdx:2},{word:"облегчить",vowelIdx:2},{word:"облегчит",vowelIdx:2},{word:"понял",vowelIdx:0},{word:"поняла",vowelIdx:1},{word:"повторит",vowelIdx:2},{word:"повторишь",vowelIdx:2},{word:"повторим",vowelIdx:2},{word:"положить",vowelIdx:2},{word:"положил",vowelIdx:2},{word:"положила",vowelIdx:2},{word:"принял",vowelIdx:0},{word:"приняла",vowelIdx:1},{word:"создал",vowelIdx:1},{word:"создала",vowelIdx:1},{word:"углубить",vowelIdx:2},{word:"углубит",vowelIdx:2},{word:"упростить",vowelIdx:2},{word:"упростит",vowelIdx:2}
+]},
+{name:"Существительные (2)",words:[
+{word:"агент",vowelIdx:0},{word:"аэропорты",vowelIdx:2},{word:"банты",vowelIdx:0},{word:"воротами",vowelIdx:1},{word:"газопровод",vowelIdx:3},{word:"гербы",vowelIdx:1},{word:"дефис",vowelIdx:1},{word:"диспансер",vowelIdx:2},{word:"добыча",vowelIdx:1},{word:"документы",vowelIdx:2},{word:"досуг",vowelIdx:1},{word:"жалюзи",vowelIdx:2},{word:"инструмент",vowelIdx:2},{word:"интерьер",vowelIdx:1},{word:"каталог",vowelIdx:2},{word:"квартал",vowelIdx:1},{word:"километр",vowelIdx:2},{word:"краны",vowelIdx:0},{word:"намерение",vowelIdx:1},{word:"нефтепровод",vowelIdx:3},{word:"партер",vowelIdx:1},{word:"сантиметры",vowelIdx:1},{word:"случай",vowelIdx:1},{word:"средство",vowelIdx:0},{word:"средства",vowelIdx:0},{word:"средствами",vowelIdx:0},{word:"статуя",vowelIdx:1},{word:"столяр",vowelIdx:2},{word:"торты",vowelIdx:0},{word:"тортов",vowelIdx:0},{word:"туфля",vowelIdx:0},{word:"хвоя",vowelIdx:0},{word:"цемент",vowelIdx:1},{word:"цепочка",vowelIdx:1},{word:"шарфы",vowelIdx:0},{word:"шкафы",vowelIdx:1},{word:"щавель",vowelIdx:1}
+]},
+{name:"Прилагательные (2)",words:[
+{word:"алфавитный",vowelIdx:2},{word:"добра",vowelIdx:1},{word:"иссиня-чёрный",vowelIdx:3},{word:"красивее",vowelIdx:1},{word:"красивейший",vowelIdx:1},{word:"кухонная",vowelIdx:0},{word:"сливовый",vowelIdx:0},{word:"спокойнее",vowelIdx:1},{word:"языковая",vowelIdx:1},{word:"удобнее",vowelIdx:1}
+]},
+{name:"Глаголы (2)",words:[
+{word:"выздоровеешь",vowelIdx:0},{word:"копировать",vowelIdx:1},{word:"клала",vowelIdx:0},{word:"повторим",vowelIdx:2}
+]},
+{name:"Смешанные",words:[
+{word:"завидно",vowelIdx:1},{word:"прибыла",vowelIdx:1},{word:"создала",vowelIdx:1},{word:"упростит",vowelIdx:2},{word:"формировать",vowelIdx:3}
+]},
+{name:"Существительные (3)",words:[
+{word:"бензопровод",vowelIdx:3},{word:"бухгалтеров",vowelIdx:1},{word:"ворота",vowelIdx:1},{word:"газопровод",vowelIdx:3},{word:"добыча",vowelIdx:1},{word:"искра",vowelIdx:0},{word:"инженеры",vowelIdx:1},{word:"каталог",vowelIdx:2},{word:"квартал",vowelIdx:1},{word:"километр",vowelIdx:2},{word:"намерение",vowelIdx:1},{word:"нефтепровод",vowelIdx:3},{word:"путепровод",vowelIdx:3},{word:"средства",vowelIdx:0},{word:"столяр",vowelIdx:2},{word:"торты",vowelIdx:0},{word:"экспресс",vowelIdx:1}
+]},
+{name:"Глаголы (3)",words:[
+{word:"баловать",vowelIdx:2},{word:"балует",vowelIdx:1},{word:"взяла",vowelIdx:1},{word:"вручит",vowelIdx:1},{word:"заперла",vowelIdx:1},{word:"звонит",vowelIdx:1},{word:"исчерпать",vowelIdx:1},{word:"черпать",vowelIdx:0},{word:"клала",vowelIdx:0},{word:"налила",vowelIdx:1},{word:"положить",vowelIdx:2},{word:"прибыл",vowelIdx:0},{word:"прибыла",vowelIdx:1},{word:"приняла",vowelIdx:1},{word:"премировать",vowelIdx:3},{word:"собрала",vowelIdx:1}
+]},
+{name:"Причастия",words:[
+{word:"загнутый",vowelIdx:0},{word:"заселена",vowelIdx:2},{word:"нанесена",vowelIdx:2},{word:"начата",vowelIdx:1},{word:"начатый",vowelIdx:0},{word:"переведена",vowelIdx:2},{word:"понявший",vowelIdx:1},{word:"понятый",vowelIdx:0},{word:"прибывший",vowelIdx:1},{word:"привезена",vowelIdx:2},{word:"принята",vowelIdx:1},{word:"создан",vowelIdx:0},{word:"снята",vowelIdx:0},{word:"углублена",vowelIdx:2}
+]},
+{name:"Деепричастия",words:[
+{word:"балуясь",vowelIdx:1},{word:"облегчив",vowelIdx:2},{word:"расположив",vowelIdx:2},{word:"черпая",vowelIdx:0}
+]},
+{name:"Наречия",words:[
+{word:"бережливо",vowelIdx:2},{word:"добела",vowelIdx:2},{word:"доверху",vowelIdx:0},{word:"донельзя",vowelIdx:1},{word:"мельком",vowelIdx:0},{word:"надолго",vowelIdx:1},{word:"досуха",vowelIdx:0},{word:"досыта",vowelIdx:0},{word:"смолоду",vowelIdx:1},{word:"сослепу",vowelIdx:0},{word:"подолгу",vowelIdx:1}
+]},
+{name:"Причастия (2)",words:[
+{word:"движимый",vowelIdx:0},{word:"избалованный",vowelIdx:1},{word:"красивее",vowelIdx:1},{word:"кухонный",vowelIdx:0},{word:"удобнее",vowelIdx:1}
+]}
+];
+
+function startQuiz(rand=false){
+randomOrder=rand;
+document.getElementById('startScreen').style.display='none';
+document.getElementById('quizScreen').style.display='block';
+if(rand){
+const allIndices=[];
+quizData.forEach((g,gi)=>{g.words.forEach((w,wi)=>{allIndices.push({gi,wi})})});
+for(let i=allIndices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[allIndices[i],allIndices[j]]=[allIndices[j],allIndices[i]]}
+shuffledOrder=allIndices;
+}
+buildGroupTabs();loadWord();
+}
+
+function getCurrentWord(){
+if(randomOrder){const idx=shuffledOrder[currentWord];return{word:quizData[idx.gi].words[idx.wi],gi:idx.gi,wi:idx.wi}}
+return{word:quizData[currentGroup].words[currentWord],gi:currentGroup,wi:currentWord}
+}
+
+function getTotalWords(){return randomOrder?shuffledOrder.length:quizData[currentGroup].words.length}
+
+function buildGroupTabs(){
+const tabs=document.getElementById('groupTabs');tabs.innerHTML='';
+quizData.forEach((g,i)=>{
+const tab=document.createElement('div');
+tab.className='group-tab'+(i===currentGroup?' active':'');
+tab.textContent=g.name;
+tab.onclick=()=>{if(!randomOrder){currentGroup=i;currentWord=0}answered=false;buildGroupTabs();loadWord()};
+tabs.appendChild(tab);
+});
+}
+
+function loadWord(){
+answered=false;
+const data=getCurrentWord();
+const wordData=data.word;
+const display=wordData.display||wordData.word;
+const vowels=getVowels(display);
+const correctVowelIdx=wordData.vowelIdx;
+
+document.getElementById('wordCategory').textContent=quizData[data.gi].name;
+document.getElementById('wordNumber').textContent=`Слово ${currentWord+1} из ${getTotalWords()}`;
+
+const wordDisplay=document.getElementById('wordDisplay');
+wordDisplay.innerHTML='';
+
+for(let i=0;i<display.length;i++){
+const span=document.createElement('span');
+span.className='letter';
+span.textContent=display[i];
+if(vowelSet.has(display[i])){
+const vowelPosition=vowels.findIndex(v=>v.index===i);
+if(vowelPosition===correctVowelIdx){span.dataset.correctVowel='true'}
+span.classList.add('vowel');
+span.dataset.vowelPos=vowelPosition;
+span.onclick=function(){handleVowelClick(this,vowelPosition,correctVowelIdx,display)};
+}
+wordDisplay.appendChild(span);
+}
+
+document.getElementById('feedback').className='feedback';
+document.getElementById('feedback').style.display='none';
+document.getElementById('prevBtn').disabled=currentWord===0&&!randomOrder;
+document.getElementById('nextBtn').disabled=false;
+
+updateProgress();updateStreak();
+}
+
+function handleVowelClick(el,vowelPos,correctVowelIdx,display){
+if(answered)return;
+answered=true;
+const isCorrect=vowelPos===correctVowelIdx;
+const allVowels=document.querySelectorAll('.letter.vowel');
+
+if(isCorrect){
+el.classList.add('correct');
+correctCount++;
+showFeedback(true,display);
+speakWord(display);
+addConfetti();
+}else{
+el.classList.add('wrong');
+wrongCount++;
+showFeedback(false,display,correctVowelIdx);
+allVowels.forEach(v=>{if(parseInt(v.dataset.vowelPos)===correctVowelIdx){v.classList.add('show-correct')}});
+speakWord(display);
+}
+
+const data=getCurrentWord();
+if(randomOrder){const idx=shuffledOrder[currentWord];groupResults[idx.gi][idx.wi]=isCorrect}
+else{groupResults[currentGroup][currentWord]=isCorrect}
+
+updateScore();updateProgress();updateStreak();
+}
+
+function showFeedback(isCorrect,display,correctVowelIdx){
+const fb=document.getElementById('feedback');
+const messages=isCorrect?['Отлично! 🎉','Правильно! ⭐','Молодец! 🌟','Верно! ✨','Так держать! 🌸']:['Неверно 😔','Ошибка 😕','Попробуй запомнить 📝'];
+const msg=messages[Math.floor(Math.random()*messages.length)];
+const vowels=getVowels(display);
+let stressedWord='';
+let charIdx=0;
+for(let i=0;i<display.length;i++){
+stressedWord+=display[i];
+if(vowelSet.has(display[i])&&charIdx===correctVowelIdx){
+stressedWord+='\u0301';
+}
+if(vowelSet.has(display[i]))charIdx++;
+}
+
+fb.className='feedback show '+(isCorrect?'correct':'wrong');
+fb.innerHTML=`<span class="emoji">${isCorrect?'✅':'❌'}</span>${msg} <span style="font-weight:400;font-size:0.9em;">Ударение: <strong>${stressedWord}</strong></span>`;
+fb.style.display='block';
+}
+
+function speakWord(word){
+if('speechSynthesis' in window){
+window.speechSynthesis.cancel();
+const utterance=new SpeechSynthesisUtterance(word);
+utterance.lang='ru-RU';utterance.rate=0.85;utterance.pitch=1;
+const voices=window.speechSynthesis.getVoices();
+const ruVoice=voices.find(v=>v.lang.startsWith('ru'));
+if(ruVoice)utterance.voice=ruVoice;
+window.speechSynthesis.speak(utterance);
+}
+}
+
+function speakCurrentWord(){
+const data=getCurrentWord();
+const display=data.word.display||data.word.word;
+speakWord(display);
+}
+
+function showHint(){
+if(answered)return;
+const data=getCurrentWord();
+const wordData=data.word;
+const display=wordData.display||wordData.word;
+const vowels=getVowels(display);
+const correctVowelIdx=wordData.vowelIdx;
+const correctVowel=vowels[correctVowelIdx];
+const allVowels=document.querySelectorAll('.letter.vowel');
+allVowels.forEach(v=>{if(parseInt(v.dataset.vowelPos)===correctVowelIdx){v.classList.add('show-correct')}});
+const fb=document.getElementById('feedback');
+fb.className='feedback show';
+fb.style.background='rgba(255,193,7,0.15)';fb.style.color='#f57f17';fb.style.border='1px solid rgba(255,193,7,0.3)';
+fb.innerHTML=`<span class="emoji">💡</span>Подсказка: ударение падает на букву «<strong>${correctVowel.char}</strong>»`;
+fb.style.display='block';
+}
+
+function nextWord(){
+const total=getTotalWords();
+if(currentWord<total-1){currentWord++;loadWord()}
+else{showResults()}
+}
+
+function prevWord(){if(currentWord>0){currentWord--;loadWord()}}
+
+function updateScore(){
+document.getElementById('correctCount').textContent=correctCount;
+document.getElementById('wrongCount').textContent=wrongCount;
+document.getElementById('totalCount').textContent=currentWord+1;
+document.getElementById('totalInGroup').textContent=getTotalWords();
+}
+
+function updateProgress(){
+const total=getTotalWords();
+const pct=((currentWord+(answered?1:0))/total)*100;
+document.getElementById('progressFill').style.width=pct+'%';
+}
+
+function updateStreak(){
+const bar=document.getElementById('streakBar');bar.innerHTML='';
+const total=getTotalWords();const visible=Math.min(total,20);
+const start=Math.max(0,currentWord-10);
+for(let i=0;i<visible;i++){
+const idx=start+i;const dot=document.createElement('div');dot.className='streak-dot';
+if(randomOrder){
+if(idx<shuffledOrder.length){const res=shuffledOrder[idx];const r=groupResults[res.gi][res.wi];dot.classList.add(r===true?'correct':r===false?'wrong':'pending')}
+else{dot.classList.add('pending')}
+}else{const r=groupResults[currentGroup][idx];dot.classList.add(r===true?'correct':r===false?'wrong':'pending')}
+bar.appendChild(dot);
+}
+}
+
+function addConfetti(){
+const colors=['#ff8a65','#ce93d8','#81c784','#64b5f6','#ffb74d','#f48fb1'];
+for(let i=0;i<15;i++){
+const confetti=document.createElement('div');confetti.className='confetti-piece';
+confetti.style.left=(30+Math.random()*40)+'%';
+confetti.style.background=colors[Math.floor(Math.random()*colors.length)];
+confetti.style.animationDuration=(2+Math.random()*2)+'s';
+confetti.style.animationDelay=Math.random()*0.5+'s';
+confetti.style.borderRadius=Math.random()>0.5?'50%':'2px';
+confetti.style.width=(6+Math.random()*8)+'px';
+confetti.style.height=(6+Math.random()*8)+'px';
+document.body.appendChild(confetti);
+setTimeout(()=>confetti.remove(),3500);
+}
+}
+
+function showResults(){
+document.getElementById('quizScreen').style.display='none';
+const results=document.getElementById('resultsScreen');results.style.display='block';
+const total=correctCount+wrongCount;
+const pct=total>0?Math.round((correctCount/total)*100):0;
+let grade='';
+if(pct>=90)grade='🎉 Отлично! Ты готов к ВПР!';
+else if(pct>=70)grade='🌟 Хороший результат!';
+else if(pct>=50)grade='📝 Нужно ещё подучить';
+else grade='💪 Не сдавайся!';
+
+let wrongWordsList='';
+const totalW=getTotalWords();
+for(let i=0;i<totalW;i++){
+let idx;
+if(randomOrder){idx=shuffledOrder[i]}else{idx={gi:currentGroup,wi:i}}
+if(groupResults[idx.gi][idx.wi]===false){
+const w=quizData[idx.gi].words[idx.wi];
+const display=w.display||w.word;
+const vowels=getVowels(display);
+let stressedWord='';let charIdx=0;
+for(let j=0;j<display.length;j++){
+stressedWord+=display[j];
+if(vowelSet.has(display[j])&&charIdx===w.vowelIdx){stressedWord+='\u0301'}
+if(vowelSet.has(display[j]))charIdx++;
+}
+wrongWordsList+=`<div style="background:rgba(239,83,80,0.1);padding:8px 12px;border-radius:8px;margin:5px 0;text-align:left;">❌ <strong>${stressedWord}</strong></div>`;
+}
+}
+
+results.innerHTML=`
+<div class="results-screen">
+<h2>${grade}</h2>
+<div class="results-stats">
+<div class="stat-card correct-stat"><div class="stat-value">${correctCount}</div><div class="stat-label">Правильных</div></div>
+<div class="stat-card wrong-stat"><div class="stat-value">${wrongCount}</div><div class="stat-label">Ошибок</div></div>
+<div class="stat-card percent-stat"><div class="stat-value">${pct}%</div><div class="stat-label">Результат</div></div>
+</div>
+${wrongWordsList?`<div style="margin:15px 0;"><h3 style="color:#c62828;margin-bottom:8px;">Ошибки для повторения:</h3>${wrongWordsList}</div>`:'<div style="margin:15px 0;color:#2e7d32;font-size:1.1em;">🎉 Без ошибок! Превосходно!</div>'}
+<div class="nav-buttons" style="margin-top:20px">
+<button class="nav-btn btn-restart" onclick="restartQuiz()">🔄 Начать заново</button>
+<button class="nav-btn btn-speak" onclick="restartQuiz(true)" style="background:linear-gradient(135deg,#42a5f5,#1e88e5)">🔀 Случайный порядок</button>
+<button class="nav-btn btn-home" onclick="goToStart()">🏠 На главную</button>
+</div>
+</div>`;
+}
+
+function restartQuiz(rand=false){
+correctCount=0;wrongCount=0;currentGroup=0;currentWord=0;answered=false;
+groupResults=quizData.map(g=>new Array(g.words.length).fill(null));
+document.getElementById('resultsScreen').style.display='none';
+document.getElementById('quizScreen').style.display='block';
+randomOrder=rand;
+if(rand){
+const allIndices=[];
+quizData.forEach((g,gi)=>{g.words.forEach((w,wi)=>{allIndices.push({gi,wi})})});
+for(let i=allIndices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[allIndices[i],allIndices[j]]=[allIndices[j],allIndices[i]]}
+shuffledOrder=allIndices;
+}
+buildGroupTabs();loadWord();
+}
+
+function goToStart(){
+document.getElementById('resultsScreen').style.display='none';
+document.getElementById('quizScreen').style.display='none';
+document.getElementById('startScreen').style.display='block';
+}
+
+if('speechSynthesis' in window){
+window.speechSynthesis.onvoiceschanged=()=>{};
+window.speechSynthesis.getVoices();
+}
+
+init();
+</script>
+</body>
+</html>
+
